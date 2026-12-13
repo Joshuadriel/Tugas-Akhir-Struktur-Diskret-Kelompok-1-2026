@@ -15,7 +15,7 @@ struct State{
     int waktu;
     int jarak;
     int node;
-}
+};
 struct Distance // INI BUAT PATOKAN AWAL KITA DEH JADI KAN ADA TERGANTUNG BIAYA, WAKTU, SAMA JARAK
 {
     int biaya = INT_MAX;
