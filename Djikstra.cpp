@@ -1,6 +1,44 @@
 #include <bits/stdc++.h>
 
 using namespace std;
+
+/**
+ * Class:
+ * Edge
+ * - Tujuan
+ * - Jarak
+ * - Biaya
+ * - Waktu
+ */
+class Edge
+{
+    private:
+        std::string tujuan;
+        float jarak;
+        float biaya;
+        float waktu;
+
+    public:
+        std::string getTujuan()
+        {
+            return tujuan;
+        }
+
+        float getJarak()
+        {
+            return jarak;
+        }
+
+        float getBiaya()
+        {
+            return biaya;
+        }
+
+        float getWaktu()
+        {
+            return waktu;
+        }
+}
 /*
     1. JARAK TERDEKAT
     2. HARGA RUTE
@@ -16,8 +54,6 @@ vector<int> dijkstra(vector<vector<vector<int>>> &adj, int src)
 
     dist[src] = 0;
     pq.push({0, src});
-    
-
 
     while(!pq.empty()){
         int d = pq.top()[0];
