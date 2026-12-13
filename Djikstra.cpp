@@ -13,15 +13,16 @@ using namespace std;
 class Edge
 {
     private:
-        std::string tujuan;
+        std::vector<std::string> tujuan;
         float jarak;
         float biaya;
         float waktu;
 
     public:
-        std::string getTujuan()
+        // idx = tujuan yang ke berapa
+        std::string getTujuan(int idx)
         {
-            return tujuan;
+            return tujuan[idx];
         }
 
         float getJarak()
