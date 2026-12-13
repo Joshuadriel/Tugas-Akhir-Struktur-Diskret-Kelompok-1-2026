@@ -6,15 +6,17 @@ using namespace std;
     2. HARGA RUTE
     3. WAKTU
 */
-
-// State menyimpan 4 informasi:
-    // {biaya, waktu, jarak, node)
-
-struct State{
+struct State
+{
     int biaya;
     int waktu;
     int jarak;
     int node;
+    bool operator>(const State &other) const
+    {
+        return tie(biaya, waktu, jarak, node) >
+               tie(other.biaya, other.waktu, other.jarak, other.node);
+    };
 };
 struct Distance // INI BUAT PATOKAN AWAL KITA DEH JADI KAN ADA TERGANTUNG BIAYA, WAKTU, SAMA JARAK
 {
@@ -29,19 +31,19 @@ struct Edge
     int biaya; // FOKUS BIAYA DULU BARU JARAK SAMA WAKTU
     int waktu;
 };
-bool operator>(const State &other) const
-    {
-        return tie(biaya, waktu, jarak, node) >
-               tie(other.biaya, other.waktu, other.jarak, other.node);
-    }
-};
+bool greaters(Distance a, Distance b)
+{
+    return tie(a.biaya, a.waktu, a.jarak) < tie(b.biaya, b.waktu, b.jarak);
+}
 
 vector<Distance> dijkstra(vector<vector<Edge>> &adj, int src)
 {
     // Mengambil jumlah node dalam graph
     int V = adj.size();
 
-    
+    // State menyimpan 4 informasi:
+    // {biaya, waktu, jarak, node}
+
     // Priority queue dengan urutan terkecil di atas.
     // Perbandingan tuple dilakukan dari kiri ke kanan:
     // 1. Biaya terkecil
