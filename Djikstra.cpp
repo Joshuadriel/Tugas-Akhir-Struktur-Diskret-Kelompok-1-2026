@@ -108,6 +108,8 @@ int main()
     adj[1].push_back({3, 15, 4000, 20});
     adj[2].push_back({3, 5, 2000, 8});
 
+    // JALUR ALTERNATIF
+    adj[0].push_back({3, 25, 5000, 12});
     vector<Distance> dist = dijkstra(adj, 0);
 
     for (int i = 0; i < V; i++)
