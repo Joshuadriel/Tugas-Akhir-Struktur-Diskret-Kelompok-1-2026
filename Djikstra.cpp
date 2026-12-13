@@ -6,6 +6,10 @@ using namespace std;
     2. HARGA RUTE
     3. WAKTU
 */
+
+// State menyimpan 4 informasi:
+    // {biaya, waktu, jarak, node)
+
 struct State{
     int biaya;
     int waktu;
@@ -35,10 +39,7 @@ vector<Distance> dijkstra(vector<vector<Edge>> &adj, int src)
     // Mengambil jumlah node dalam graph
     int V = adj.size();
 
-    // State menyimpan 4 informasi:
-    // {biaya, waktu, jarak, node}
-    using State = tuple<int, int, int, int>;
-
+    
     // Priority queue dengan urutan terkecil di atas.
     // Perbandingan tuple dilakukan dari kiri ke kanan:
     // 1. Biaya terkecil
