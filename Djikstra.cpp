@@ -29,10 +29,12 @@ struct Edge
     int biaya; // FOKUS BIAYA DULU BARU JARAK SAMA WAKTU
     int waktu;
 };
-bool greaters>(Distance a, Distance b) // INI KITA INTINYA BERURUTAN GITU LAH, PERTAMA TERGANTUNG BIAYA DULU, LALU KALAU SAMA BERGANTUNG WAKTU, KALAU SAMA LAGI KITA BERGANTUNG JARAK
-{
-    return tie(a.biaya, a.waktu, a.jarak) < tie(b.biaya, b.waktu, b.jarak);
-}
+bool operator>(const State &other) const
+    {
+        return tie(biaya, waktu, jarak, node) >
+               tie(other.biaya, other.waktu, other.jarak, other.node);
+    }
+};
 
 vector<Distance> dijkstra(vector<vector<Edge>> &adj, int src)
 {
