@@ -24,6 +24,7 @@ using namespace std;
 // MEWAKILI 1 RUAS JALAN
 // Edge = satu ruas jalan / satu sisi pada graph.
 // Setiap Edge disimpan di adjacency list milik node asal.
+// Untuk setiap komponen dari graf Djikstra akan direpresentasikan melalui struct dari C++
 struct Edge
 {
     int to;
@@ -313,6 +314,7 @@ string join(const vector<string> &values)
 }
 // Titik awal program.
 // argc = jumlah argumen command line; argv = isi argumen tersebut.
+// Kode akan dibaca dimulai dari main sembari memanggil object/function lainnya
 int main(int argc, char *argv[])
 {
     try
