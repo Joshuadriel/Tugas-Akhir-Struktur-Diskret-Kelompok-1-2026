@@ -396,6 +396,7 @@ int main(int argc, char *argv[])
         // Dengan begitu, satu eksekusi menghasilkan rute dari setiap lokasi ke semua lokasi lainnya.
         for (size_t si = 0; si < locations.size(); ++si)
         {
+            // Inisiasi dari Djikstranya
             // Ubah ID lokasi asal menjadi indeks node di graph.
             int source = indexOf.at(locations[si]);
             // best[v] menyimpan label/rangkuman rute terbaik yang saat ini diketahui dari source ke node v.
@@ -451,6 +452,7 @@ int main(int argc, char *argv[])
                 }
             }
 
+            // Looping where Djikstra begins
             // Setelah Dijkstra dari source selesai, tulis hasil untuk setiap lokasi tujuan.
             for (size_t ti = 0; ti < locations.size(); ++ti)
             {
@@ -471,6 +473,7 @@ int main(int argc, char *argv[])
                 vector<string> nodePath, edgePath;
                 // Mulai penelusuran balik dari tujuan menuju source menggunakan array previous.
                 int cursor = target;
+                // Rekonstruksi dari jalur Djikstra
                 // Simpan ID node setelah mundur ke parent.
                 nodePath.push_back(nodeIds[cursor]);
                 // Mundur satu node setiap langkah sampai kembali ke source.
